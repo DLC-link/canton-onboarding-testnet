@@ -27,6 +27,14 @@ export USER_NAME=bitsafe-attestor...
 canton run GrantRights.sc -c ../misc/connect.conf
 ```
 
+### Validate rights
+
+```bash
+canton run ValidateRights.sc -c ../misc/connect.conf
+```
+
+You should see `cbtc-network` in the resultset.
+
 ## Oauth provider
 
 You need to set up a user on your OAuth provider so the attestor can use it to do actions on behalf of the Canton user.
