@@ -39,7 +39,7 @@ You should see `cbtc-network` in the resultset.
 
 You need to set up a user on your OAuth provider so the attestor can use it to do actions on behalf of the Canton user.
 
-Ledger API accepts a JWT token for each request. This JWT token should contain certain fields so the Canton Network can identify the corresponding user. These fields should be:
+The Ledger API accepts a JWT token for each request. This JWT token should contain certain fields so the Canton Network can identify the corresponding user. These fields should be:
 
 - `aud`: Sets the OIDC Audience field
 - `sub`: Contains the username that the token belongs to
@@ -57,7 +57,23 @@ See [auth0.md](auth0.md) for detailed setup instructions.
 
 ### Validate token
 
-If you have any issues you can validate the JWT token with this script:
+If you set the `CLIENT_ID` and `CLIENT_SECRET` to the values from the OAuth provider
+
+```bash
+export CLIENT_SECRET=XXX
+export CLIENT_ID=client_id
+sh ../misc/scripts/update-token.sh
+```
+
+and run the following, it should output the same as above:
+
+```
+canton run ValidateRights.sc -c ../misc/connect.conf
+```
+
+#### Unauthenticated
+
+If you get the following error: `GrpcClientError: UNAUTHENTICATED/An error occurred`, you should run the following script and provide the details to the Bitsafe team, so they can assist further.
 
 ```bash
 sh scripts/jwt_check {JWT_TOKEN}

@@ -72,10 +72,6 @@ extract_jwt_fields() {
     # Extract scope field
     local scope=$(echo "$decoded_payload" | jq -r '.scope // "Not found"' 2>/dev/null)
     echo "Scope: $scope"
-    
-    echo ""
-    echo "Full payload (decoded):"
-    echo "$decoded_payload" | jq . 2>/dev/null || echo "$decoded_payload"
 }
 
 # Main script logic
