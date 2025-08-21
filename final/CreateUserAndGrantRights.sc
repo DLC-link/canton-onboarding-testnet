@@ -1,3 +1,6 @@
+// NOTE: USER_NAME for Auth0 users should be what the Auth0 returns as the 'sub' claim in the token.
+// For example: "ZmmOqQCmB4qQmZhKSd3xWp49WptIJ9sV@clients"
+
 // Script to Create a new Canton User and grant rights
 // This is a supplemental script for Auth0 users, where sub claims are not settable later.
 def main(): Unit = {
