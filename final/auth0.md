@@ -24,20 +24,29 @@ In `Auth0 > Applications > APIs > Create API`
 
 ![Create API](assets/create_api.png)
 
-## Step 2: Create an Application
+## Step 2: Add daml_ledger_api scope/permission
+
+Go to `Auth0 > Applications > APIs > [Your API] > Permissions`
+
+Enter the string daml_ledger_api into a new permission, with some description, and click Add.
+
+![Add Permission](assets/add_permission.png)
+
+## Step 3: Create an Application
 
 In `Auth0 > Applications > Create Application`
 
 - Name: for example `Testnet CBTC Attestor`
 - Application Type: `Machine to Machine Application`
 
-![Create Application](assets/create_app.png)
+![Create Application](assets/create_application.png)
 
 - Authorize APIs: Select the API you created in Step 1.
+- Also add the created scope!
 
-![Authorize APIs](assets/authorize_app_to_api.png)
+![Authorize APIs](assets/connect_app_to_api.png)
 
-## Step 3: Set Default Audience for Tenant
+## Step 4: Set Default Audience for Tenant
 
 This step is only required because Auth0 cannot have a default audience set at the API level. To work around this, you can set the default audience for the tenant by going to `Auth0 > Settings > General`.
 
@@ -45,7 +54,7 @@ This step is only required because Auth0 cannot have a default audience set at t
 
 ![Set Default Audience](assets/set_default_aud.png)
 
-## Step 4: Create Canton User
+## Step 5: Create Canton User
 
 Now we can create a Canton user and grant it the necessary rights to interact with both the attestor party and the decentralized party we set up during bootstrapping.
 
